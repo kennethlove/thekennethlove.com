@@ -20,4 +20,13 @@ or the build fails (errorf), external/fragment destinations pass through. */ -}}
     {{- errorf "render-link: no content page for link %q (%s)" $dest $.Position -}}
   {{- end -}}
 {{- end -}}
-<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /* Off-site (http/https on another host) links open in a new tab. */ -}}
+{{- $external := false -}}
+{{- if or (hasPrefix $dest "http://") (hasPrefix $dest "https://") -}}
+  {{- $external = ne (urls.Parse $dest).Host (urls.Parse .Page.Site.BaseURL).Host -}}
+{{- end -}}
+{{- if $external -}}
+<a href="{{ $href }}" target="_blank" rel="noopener">{{ .Text }}</a>
+{{- else -}}
+<a href="{{ $href }}">{{ .Text }}</a>
+{{- end -}}
