@@ -54,4 +54,4 @@ You can email me by combining **my name** and **this domain name**.
 [Mastodon]: https://tech.lgbt/@klove
 [GitHub]: https://github.com/kennethlove
 [YouTube]: https://youtube.com/kennethlove
-[LinkedIn]: https://linkedin.com/in/kennethhate
+[LinkedIn]: https://linkedin.com/in/thekennethlove
